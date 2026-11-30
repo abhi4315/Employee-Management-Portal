@@ -1,106 +1,289 @@
 
 <div class="dashboard-container">
 
-  <!-- Dashboard Header -->
+  <!-- Page Header -->
   <div class="dashboard-header">
-    <div>
+    <div class="header-content">
+      <span class="welcome-label">OVERVIEW</span>
       <h1>Dashboard</h1>
       <p>Welcome back! Here's what's happening in your organization.</p>
     </div>
 
-    <!-- <button class="add-employee-btn">
-      + Add Employee
-    </button> -->
+    <div class="header-date">
+      <i class="bi bi-calendar3"></i>
+      <span>Organization Overview</span>
+    </div>
   </div>
 
   <!-- Statistics Cards -->
   <div class="stats-container">
 
-    <div class="stat-card">
-      <div class="stat-icon employees-icon">👥</div>
-      <div>
-        <p>Total Employees</p>
-        <h2>{{ totalEmployees }}</h2>
+    <div class="stat-card employees-card">
+      <div class="stat-top">
+        <div class="stat-icon">
+          <i class="bi bi-people-fill"></i>
+        </div>
+        <span class="stat-label">WORKFORCE</span>
+      </div>
+
+      <h2>{{ totalEmployees }}</h2>
+      <p>Total Employees</p>
+
+      <div class="stat-footer">
+        <i class="bi bi-people"></i>
         <span>Overall workforce</span>
       </div>
     </div>
 
-    <div class="stat-card">
-      <div class="stat-icon active-icon">✓</div>
-      <div>
-        <p>Active Employees</p>
-        <h2>{{ activeEmployees }}</h2>
+    <div class="stat-card active-card">
+      <div class="stat-top">
+        <div class="stat-icon">
+          <i class="bi bi-person-check-fill"></i>
+        </div>
+        <span class="stat-label">ACTIVE</span>
+      </div>
+
+      <h2>{{ activeEmployees }}</h2>
+      <p>Active Employees</p>
+
+      <div class="stat-footer">
+        <i class="bi bi-check-circle"></i>
         <span>Currently working</span>
       </div>
     </div>
 
-    <div class="stat-card">
-      <div class="stat-icon department-icon">🏢</div>
-      <div>
-        <p>Departments</p>
-        <h2>{{ totalDepartments }}</h2>
+    <div class="stat-card departments-card">
+      <div class="stat-top">
+        <div class="stat-icon">
+          <i class="bi bi-building"></i>
+        </div>
+        <span class="stat-label">ORGANIZATION</span>
+      </div>
+
+      <h2>{{ totalDepartments }}</h2>
+      <p>Departments</p>
+
+      <div class="stat-footer">
+        <i class="bi bi-diagram-3"></i>
         <span>Across organization</span>
       </div>
     </div>
 
-    <div class="stat-card">
-      <div class="stat-icon leave-icon">📅</div>
-      <div>
-        <p>On Leave</p>
-        <h2>{{ employeesOnLeave }}</h2>
+    <div class="stat-card leave-card">
+      <div class="stat-top">
+        <div class="stat-icon">
+          <i class="bi bi-calendar2-week-fill"></i>
+        </div>
+        <span class="stat-label">LEAVE</span>
+      </div>
+
+      <h2>{{ employeesOnLeave }}</h2>
+      <p>On Leave</p>
+
+      <div class="stat-footer">
+        <i class="bi bi-clock"></i>
         <span>Currently on leave</span>
       </div>
     </div>
 
   </div>
 
-  <!-- Recent Employees -->
-  <div class="employees-section">
+  <!-- Analytics Section -->
+  <div class="analytics-grid">
 
-    <div class="section-header">
-      <div>
-        <h2>Recent Employees</h2>
-        <p>Latest employee records</p>
+    <!-- Weekly Attendance -->
+    <section class="analytics-card attendance-card">
+
+      <div class="analytics-header">
+        <div>
+          <span class="section-eyebrow">WORKFORCE ACTIVITY</span>
+          <h2>Weekly Attendance</h2>
+          <p>Illustrative attendance overview</p>
+        </div>
+
+        <span class="chart-icon">
+          <i class="bi bi-bar-chart-line"></i>
+        </span>
       </div>
 
-      <button class="view-all-btn">View All</button>
+      <div class="attendance-summary">
+        <div>
+          <h3>{{ averageAttendance }}%</h3>
+          <span>Average attendance</span>
+        </div>
+
+        <span class="attendance-indicator">
+          <i class="bi bi-activity"></i>
+          Weekly view
+        </span>
+      </div>
+
+      <div class="bar-chart">
+
+        @for (item of attendanceData; track item.day) {
+          <div class="bar-column">
+
+            <span class="bar-value">{{ item.percentage }}%</span>
+
+            <div class="bar-track">
+              <div
+                class="bar-fill"
+                [style.height.%]="item.percentage">
+              </div>
+            </div>
+
+            <span class="bar-label">{{ item.day }}</span>
+
+          </div>
+        }
+
+      </div>
+
+    </section>
+
+    <!-- Department Overview -->
+    <section class="analytics-card department-card">
+
+      <div class="analytics-header">
+        <div>
+          <span class="section-eyebrow">TEAM STRUCTURE</span>
+          <h2>Department Overview</h2>
+          <p>Illustrative employee distribution</p>
+        </div>
+
+        <span class="chart-icon purple-icon">
+          <i class="bi bi-pie-chart-fill"></i>
+        </span>
+      </div>
+
+      <div class="department-list">
+
+        @for (department of departmentStats; track department.name) {
+          <div class="department-row">
+
+            <div class="department-details">
+
+              <div class="department-info">
+                <span
+                  class="department-dot"
+                  [style.background]="department.color">
+                </span>
+
+                <span class="department-name">
+                  {{ department.name }}
+                </span>
+              </div>
+
+              <strong>{{ department.count }}%</strong>
+
+            </div>
+
+            <div class="progress-track">
+              <div
+                class="progress-fill"
+                [style.width.%]="department.percentage"
+                [style.background]="department.color">
+              </div>
+            </div>
+
+          </div>
+        }
+
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- Recent Employees -->
+  <section class="employees-section">
+
+    <div class="section-header">
+
+      <div>
+        <span class="section-eyebrow">TEAM DIRECTORY</span>
+        <h2>Recent Employees</h2>
+        <p>Latest employee records in your organization</p>
+      </div>
+
+      <a routerLink="/employees" class="view-all-btn">
+        View All Employees
+        <i class="bi bi-arrow-right"></i>
+      </a>
+
     </div>
 
     <div class="table-wrapper">
+
       <table>
 
         <thead>
           <tr>
-            <th>Employee Name</th>
-            <th>Email</th>
-            <th>Department</th>
-            <th>Designation</th>
-            <th>Status</th>
+            <th>EMPLOYEE</th>
+            <th>EMAIL ADDRESS</th>
+            <th>DEPARTMENT</th>
+            <th>DESIGNATION</th>
+            <th>STATUS</th>
           </tr>
         </thead>
 
         <tbody>
+
           @for (employee of recentEmployees; track employee.email) {
             <tr>
-              <td class="employee-name">{{ employee.name }}</td>
-              <td>{{ employee.email }}</td>
-              <td>{{ employee.department }}</td>
+
+              <td>
+                <div class="employee-profile">
+
+                  <div class="employee-avatar">
+                    {{ getEmployeeInitials(employee.name) }}
+                  </div>
+
+                  <span class="employee-name">
+                    {{ employee.name }}
+                  </span>
+
+                </div>
+              </td>
+
+              <td class="employee-email">
+                {{ employee.email }}
+              </td>
+
+              <td>
+                <span class="department-tag">
+                  {{ employee.department }}
+                </span>
+              </td>
+
               <td>{{ employee.designation }}</td>
+
               <td>
                 <span
                   class="status"
                   [class.active]="employee.status === 'Active'"
                   [class.on-leave]="employee.status === 'On Leave'">
+
+                  <span class="status-dot"></span>
                   {{ employee.status }}
+
                 </span>
               </td>
+
             </tr>
           }
+
         </tbody>
 
       </table>
+
     </div>
 
-  </div>
+    <div class="mobile-table-note">
+      <i class="bi bi-arrow-left-right"></i>
+      Swipe horizontally to view all employee details
+    </div>
+
+  </section>
 
 </div>
