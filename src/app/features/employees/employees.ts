@@ -1,7 +1,9 @@
 
-import { Component } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
+import { Subscription } from 'rxjs';
 
 interface Employee {
   id: number;
@@ -21,7 +23,7 @@ interface Employee {
   templateUrl: './employees.html',
   styleUrl: './employees.css'
 })
-export class Employees {
+export class Employees implements OnInit, OnDestroy {
 
   searchText = '';
   departmentFilter = 'All';
@@ -29,6 +31,24 @@ export class Employees {
 
   isModalOpen = false;
   isEditMode = false;
+
+  private routeSubscription?: Subscription;
+
+  constructor(private route: ActivatedRoute) {}
+
+  ngOnInit(): void {
+    this.routeSubscription = this.route.queryParamMap.subscribe(params => {
+      this.searchText = params.get('search') ?? '';
+
+      // Reset filters when a new navbar search is received
+      this.departmentFilter = 'All';
+      this.statusFilter = 'All';
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.routeSubscription?.unsubscribe();
+  }
 
   employees: Employee[] = [
     {
@@ -139,23 +159,23 @@ export class Employees {
     };
   }
 
-  openAddModal() {
+  openAddModal(): void {
     this.isEditMode = false;
     this.formEmployee = this.getEmptyEmployee();
     this.isModalOpen = true;
   }
 
-  openEditModal(employee: Employee) {
+  openEditModal(employee: Employee): void {
     this.isEditMode = true;
     this.formEmployee = { ...employee };
     this.isModalOpen = true;
   }
 
-  closeModal() {
+  closeModal(): void {
     this.isModalOpen = false;
   }
 
-  saveEmployee() {
+  saveEmployee(): void {
     if (
       !this.formEmployee.name.trim() ||
       !this.formEmployee.email.trim() ||
@@ -199,7 +219,7 @@ export class Employees {
     this.closeModal();
   }
 
-  deleteEmployee(id: number) {
+  deleteEmployee(id: number): void {
     const confirmed = confirm(
       'Are you sure you want to delete this employee?'
     );

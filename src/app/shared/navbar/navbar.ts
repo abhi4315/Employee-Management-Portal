@@ -2,6 +2,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-navbar',
@@ -18,6 +19,8 @@ export class Navbar {
   isProfileOpen = false;
   searchText = '';
 
+  constructor(private router: Router) {}
+
   toggleProfile(): void {
     this.isProfileOpen = !this.isProfileOpen;
   }
@@ -32,6 +35,12 @@ export class Navbar {
   }
 
   onSearch(): void {
-    console.log('Search:', this.searchText);
+    const search = this.searchText.trim();
+
+    this.closeMenus();
+
+    this.router.navigate(['/employees'], {
+      queryParams: search ? { search } : {}
+    });
   }
 }
