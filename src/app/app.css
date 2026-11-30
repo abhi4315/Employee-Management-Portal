@@ -1,0 +1,68 @@
+
+/* Global Layout */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: #f1f5f9;
+  align-items: stretch;
+}
+
+/* Main Content */
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Dashboard Content */
+
+.page-content {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 30px 35px;
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+
+  .app-layout {
+    flex-direction: column;
+  }
+
+  .main-content {
+    width: 100%;
+  }
+
+  .page-content {
+    padding: 22px;
+  }
+
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+
+  .page-content {
+    padding: 15px;
+  }
+
+}

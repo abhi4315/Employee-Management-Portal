@@ -1,0 +1,261 @@
+
+<div class="departments-container">
+
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <h1>Departments</h1>
+      <p>Manage your organization's departments</p>
+    </div>
+
+    <button class="add-btn" (click)="openAddModal()">
+      + Add Department
+    </button>
+  </div>
+
+  <!-- Statistics -->
+  <div class="department-stats">
+
+    <div class="stat-card">
+      <div class="stat-icon total-icon">🏢</div>
+      <div>
+        <p>Total Departments</p>
+        <h2>{{ departments.length }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon active-icon">✓</div>
+      <div>
+        <p>Active Departments</p>
+        <h2>{{ activeCount }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon inactive-icon">−</div>
+      <div>
+        <p>Inactive Departments</p>
+        <h2>{{ inactiveCount }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon employee-icon">👥</div>
+      <div>
+        <p>Total Employees</p>
+        <h2>{{ totalEmployees }}</h2>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Department Directory -->
+  <div class="department-card">
+
+    <div class="table-heading">
+      <div>
+        <h2>Department Directory</h2>
+        <p>View and manage all departments</p>
+      </div>
+
+      <span class="record-count">
+        {{ filteredDepartments.length }} Records
+      </span>
+    </div>
+
+    <!-- Search and Filter -->
+    <div class="filters">
+
+      <div class="search-box">
+        <span>⌕</span>
+        <input
+          type="text"
+          placeholder="Search department or department head..."
+          [(ngModel)]="searchText">
+      </div>
+
+      <select [(ngModel)]="statusFilter">
+        <option value="All">All Status</option>
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+
+    </div>
+
+    <!-- Table -->
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>DEPARTMENT</th>
+            <th>DEPARTMENT HEAD</th>
+            <th>EMPLOYEES</th>
+            <th>CREATED DATE</th>
+            <th>STATUS</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let department of filteredDepartments">
+
+            <td>
+              <div class="department-info">
+                <div class="department-icon">
+                  <i class="bi bi-building"></i>
+                </div>
+
+                <div>
+                  <strong>{{ department.name }}</strong>
+                  <small>{{ department.description }}</small>
+                </div>
+              </div>
+            </td>
+
+            <td>{{ department.departmentHead }}</td>
+
+            <td>
+              <span class="employee-count">
+                {{ department.employeeCount }}
+              </span>
+            </td>
+
+            <td>{{ department.createdDate | date:'dd MMM yyyy' }}</td>
+
+            <td>
+              <span
+                class="status-badge"
+                [ngClass]="department.status === 'Active' ? 'active' : 'inactive'">
+                {{ department.status }}
+              </span>
+            </td>
+
+            <td>
+              <div class="action-buttons">
+
+                <button
+                  class="edit-btn"
+                  title="Edit Department"
+                  (click)="openEditModal(department)">
+                  ✎
+                </button>
+
+                <button
+                  class="delete-btn"
+                  title="Delete Department"
+                  (click)="deleteDepartment(department.id)">
+                  🗑
+                </button>
+
+              </div>
+            </td>
+
+          </tr>
+
+          <tr *ngIf="filteredDepartments.length === 0">
+            <td colspan="6" class="empty-message">
+              No departments found.
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Add / Edit Modal -->
+<div class="modal-overlay" *ngIf="isModalOpen" (click)="closeModal()">
+
+  <div class="department-modal" (click)="$event.stopPropagation()">
+
+    <div class="modal-header">
+      <div>
+        <h2>{{ isEditMode ? 'Edit Department' : 'Add New Department' }}</h2>
+        <p>Enter department information below</p>
+      </div>
+
+      <button class="close-btn" type="button" (click)="closeModal()">×</button>
+    </div>
+
+    <form #departmentForm="ngForm" (ngSubmit)="saveDepartment()">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Department Name *</label>
+          <input
+            type="text"
+            name="name"
+            [(ngModel)]="formDepartment.name"
+            placeholder="Enter department name"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Department Head *</label>
+          <input
+            type="text"
+            name="departmentHead"
+            [(ngModel)]="formDepartment.departmentHead"
+            placeholder="Enter department head"
+            required>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Description *</label>
+          <textarea
+            name="description"
+            [(ngModel)]="formDepartment.description"
+            placeholder="Enter department description"
+            rows="3"
+            required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Employee Count</label>
+          <input
+            type="number"
+            name="employeeCount"
+            [(ngModel)]="formDepartment.employeeCount"
+            min="0">
+        </div>
+
+        <div class="form-group">
+          <label>Status</label>
+          <select name="status" [(ngModel)]="formDepartment.status">
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="modal-actions">
+
+        <button
+          type="button"
+          class="cancel-btn"
+          (click)="closeModal()">
+          Cancel
+        </button>
+
+        <button type="submit" class="save-btn">
+          {{ isEditMode ? 'Update Department' : 'Save Department' }}
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

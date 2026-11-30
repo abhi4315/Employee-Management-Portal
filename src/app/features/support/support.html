@@ -1,0 +1,255 @@
+
+<div class="support-container">
+
+  <!-- Page Header -->
+  <div class="support-header">
+    <div>
+      <h1>Help & Support</h1>
+      <p>Get assistance and manage your support requests.</p>
+    </div>
+
+    <div class="header-icon">
+      <i class="bi bi-headset"></i>
+    </div>
+  </div>
+
+  <!-- Statistics -->
+  <div class="support-stats">
+
+    <div class="stat-card">
+      <div class="stat-icon blue">
+        <i class="bi bi-ticket-perforated"></i>
+      </div>
+      <div>
+        <h3>{{ tickets.length }}</h3>
+        <p>Total Tickets</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon orange">
+        <i class="bi bi-exclamation-circle"></i>
+      </div>
+      <div>
+        <h3>{{ openTickets }}</h3>
+        <p>Open Tickets</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon purple">
+        <i class="bi bi-arrow-repeat"></i>
+      </div>
+      <div>
+        <h3>{{ inProgressTickets }}</h3>
+        <p>In Progress</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon green">
+        <i class="bi bi-check-circle"></i>
+      </div>
+      <div>
+        <h3>{{ resolvedTickets }}</h3>
+        <p>Resolved</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Main Content -->
+  <div class="support-content">
+
+    <!-- Create Ticket -->
+    <div class="support-form-card">
+
+      <div class="section-heading">
+        <div>
+          <h2>Create Support Ticket</h2>
+          <p>Describe your issue and our team will assist you.</p>
+        </div>
+        <i class="bi bi-pencil-square"></i>
+      </div>
+
+      <form (ngSubmit)="submitTicket()">
+
+        <div class="form-group">
+          <label>Subject <span>*</span></label>
+          <input
+            type="text"
+            name="ticketSubject"
+            [(ngModel)]="ticketSubject"
+            placeholder="Enter issue subject"
+            required>
+        </div>
+
+        <div class="form-row">
+
+          <div class="form-group">
+            <label>Issue Category <span>*</span></label>
+            <select
+              name="category"
+              [(ngModel)]="category"
+              required>
+              <option value="" disabled>Select category</option>
+              <option value="Technical Issue">Technical Issue</option>
+              <option value="Account Issue">Account Issue</option>
+              <option value="Attendance">Attendance</option>
+              <option value="Payroll">Payroll</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Priority</label>
+            <select
+              name="priority"
+              [(ngModel)]="priority">
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+              <option value="Critical">Critical</option>
+            </select>
+          </div>
+
+        </div>
+
+        <div class="form-group">
+          <label>Description <span>*</span></label>
+          <textarea
+            name="description"
+            [(ngModel)]="description"
+            rows="5"
+            placeholder="Explain your issue in detail..."
+            required>
+          </textarea>
+        </div>
+
+        <div class="form-footer">
+          <p><i class="bi bi-info-circle"></i> Fields marked with * are required.</p>
+
+          <button type="submit">
+            <i class="bi bi-send"></i>
+            Submit Ticket
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+
+    <!-- Help Information -->
+    <div class="help-info-card">
+
+      <div class="help-icon">
+        <i class="bi bi-headset"></i>
+      </div>
+
+      <h2>Need Assistance?</h2>
+
+      <p>
+        Our support team is here to help you with technical
+        issues, account problems and other queries.
+      </p>
+
+      <div class="help-detail">
+        <i class="bi bi-clock"></i>
+        <div>
+          <h4>Support Hours</h4>
+          <p>Monday - Friday</p>
+        </div>
+      </div>
+
+      <div class="help-detail">
+        <i class="bi bi-envelope"></i>
+        <div>
+          <h4>Email Support</h4>
+          <p>support@employease.com</p>
+        </div>
+      </div>
+
+      <div class="help-note">
+        <i class="bi bi-lightbulb"></i>
+        <p>Provide clear details when submitting a ticket for faster assistance.</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Ticket History -->
+  <div class="tickets-card">
+
+    <div class="tickets-header">
+      <div>
+        <h2>My Support Tickets</h2>
+        <p>Track the status of your submitted requests.</p>
+      </div>
+
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+        <input
+          type="text"
+          name="searchText"
+          [(ngModel)]="searchText"
+          placeholder="Search tickets...">
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+
+      <table>
+        <thead>
+          <tr>
+            <th>Ticket ID</th>
+            <th>Subject</th>
+            <th>Category</th>
+            <th>Priority</th>
+            <th>Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let ticket of filteredTickets">
+
+            <td class="ticket-id">#{{ ticket.id }}</td>
+
+            <td class="subject-cell">
+              {{ ticket.subject }}
+            </td>
+
+            <td>{{ ticket.category }}</td>
+
+            <td>
+              <span class="priority-badge"
+                [ngClass]="ticket.priority.toLowerCase()">
+                {{ ticket.priority }}
+              </span>
+            </td>
+
+            <td>{{ ticket.createdAt | date:'dd MMM yyyy' }}</td>
+
+            <td>
+              <span class="status-badge"
+                [ngClass]="ticket.status.toLowerCase().replace(' ', '-')">
+                {{ ticket.status }}
+              </span>
+            </td>
+
+          </tr>
+
+          <tr *ngIf="filteredTickets.length === 0">
+            <td colspan="6" class="empty-state">
+              No support tickets found.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

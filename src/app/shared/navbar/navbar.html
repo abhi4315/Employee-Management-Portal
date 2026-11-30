@@ -1,0 +1,67 @@
+
+<header class="navbar">
+
+  <!-- Left Section -->
+  <div class="navbar-left">
+
+    <div class="navbar-title">
+      <h2>Employee Portal</h2>
+      <span>Management System</span>
+    </div>
+
+  </div>
+
+  <!-- Desktop Search -->
+  <div class="navbar-search">
+    <span class="search-icon">⌕</span>
+
+    <input
+      type="text"
+      placeholder="Search employees..."
+      [(ngModel)]="searchText"
+      (keyup.enter)="onSearch()">
+  </div>
+
+  <!-- Right Section -->
+  <div class="navbar-right">
+
+    <button
+      class="notification-btn"
+      type="button"
+      aria-label="Notifications">
+      🔔
+    </button>
+
+    <div class="profile-container">
+
+      <button
+        class="profile-btn"
+        type="button"
+        (click)="toggleProfile()">
+
+        <div class="profile-avatar">AS</div>
+
+        <div class="profile-info">
+          <strong>Admin</strong>
+          <span>Administrator</span>
+        </div>
+
+        <span class="dropdown-arrow">⌄</span>
+
+      </button>
+
+      <div class="profile-dropdown" *ngIf="isProfileOpen">
+        <button type="button" (click)="closeMenus()">
+          My Profile
+        </button>
+
+        <button type="button" (click)="logout()">
+          Logout
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+</header>

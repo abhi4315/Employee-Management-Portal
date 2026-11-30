@@ -1,0 +1,340 @@
+
+<div class="reports-container">
+
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <h1>Reports & Analytics</h1>
+      <p>Analyze employee data and organization performance</p>
+    </div>
+
+    <div class="header-actions">
+      <button class="print-btn" (click)="printReport()">
+        <i class="bi bi-printer"></i> Print
+      </button>
+
+      <button class="export-btn" (click)="exportCSV()">
+        <i class="bi bi-download"></i> Export CSV
+      </button>
+    </div>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="report-stats">
+
+    <div class="stat-card">
+      <div class="stat-icon total-icon">
+        <i class="bi bi-people-fill"></i>
+      </div>
+      <div>
+        <p>Total Employees</p>
+        <h2>{{ totalEmployees }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon active-icon">
+        <i class="bi bi-person-check-fill"></i>
+      </div>
+      <div>
+        <p>Active Employees</p>
+        <h2>{{ activeEmployees }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon inactive-icon">
+        <i class="bi bi-person-dash-fill"></i>
+      </div>
+      <div>
+        <p>Inactive Employees</p>
+        <h2>{{ inactiveEmployees }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon department-icon">
+        <i class="bi bi-building"></i>
+      </div>
+      <div>
+        <p>Total Departments</p>
+        <h2>{{ departments.length }}</h2>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Report Selection -->
+  <div class="report-tabs">
+    <button
+      [class.selected]="selectedReport === 'overview'"
+      (click)="selectedReport = 'overview'">
+      Overview
+    </button>
+
+    <button
+      [class.selected]="selectedReport === 'department'"
+      (click)="selectedReport = 'department'">
+      Department Report
+    </button>
+
+    <button
+      [class.selected]="selectedReport === 'status'"
+      (click)="selectedReport = 'status'">
+      Status Report
+    </button>
+
+    <button
+      [class.selected]="selectedReport === 'joining'"
+      (click)="selectedReport = 'joining'">
+      Employee Records
+    </button>
+  </div>
+
+  <!-- Overview -->
+  <div *ngIf="selectedReport === 'overview'" class="analytics-grid">
+
+    <!-- Department Chart -->
+    <div class="analytics-card">
+      <div class="card-heading">
+        <div>
+          <h2>Department Distribution</h2>
+          <p>Employees across departments</p>
+        </div>
+        <i class="bi bi-bar-chart-fill heading-icon"></i>
+      </div>
+
+      <div class="department-chart">
+
+        <div class="chart-item" *ngFor="let dept of departments">
+          <div class="chart-label">
+            <span>{{ dept }}</span>
+            <strong>{{ getDepartmentCount(dept) }}</strong>
+          </div>
+
+          <div class="progress-track">
+            <div
+              class="progress-fill department-fill"
+              [style.width.%]="getDepartmentPercentage(dept)">
+            </div>
+          </div>
+
+          <small>{{ getDepartmentPercentage(dept) }}% of employees</small>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Status Chart -->
+    <div class="analytics-card">
+      <div class="card-heading">
+        <div>
+          <h2>Employee Status</h2>
+          <p>Active and inactive employee ratio</p>
+        </div>
+        <i class="bi bi-pie-chart-fill heading-icon"></i>
+      </div>
+
+      <div class="status-summary">
+
+        <div class="status-total">
+          <h2>{{ totalEmployees }}</h2>
+          <p>Total Employees</p>
+        </div>
+
+        <div class="status-row">
+          <div class="status-label">
+            <span class="legend-dot active-dot"></span>
+            <span>Active</span>
+            <strong>{{ activeEmployees }}</strong>
+          </div>
+
+          <div class="progress-track">
+            <div
+              class="progress-fill active-fill"
+              [style.width.%]="getActivePercentage()">
+            </div>
+          </div>
+
+          <small>{{ getActivePercentage() }}%</small>
+        </div>
+
+        <div class="status-row">
+          <div class="status-label">
+            <span class="legend-dot inactive-dot"></span>
+            <span>Inactive</span>
+            <strong>{{ inactiveEmployees }}</strong>
+          </div>
+
+          <div class="progress-track">
+            <div
+              class="progress-fill inactive-fill"
+              [style.width.%]="getInactivePercentage()">
+            </div>
+          </div>
+
+          <small>{{ getInactivePercentage() }}%</small>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Department Report -->
+  <div
+    class="analytics-card single-report"
+    *ngIf="selectedReport === 'department'">
+
+    <div class="card-heading">
+      <div>
+        <h2>Department-wise Employee Report</h2>
+        <p>Employee distribution by department</p>
+      </div>
+    </div>
+
+    <div class="department-report-list">
+
+      <div class="department-report-item" *ngFor="let dept of departments">
+        <div class="department-report-info">
+          <div class="department-symbol">
+            <i class="bi bi-building"></i>
+          </div>
+
+          <div>
+            <strong>{{ dept }}</strong>
+            <small>Department</small>
+          </div>
+        </div>
+
+        <div class="department-report-progress">
+          <div class="progress-track">
+            <div
+              class="progress-fill department-fill"
+              [style.width.%]="getDepartmentPercentage(dept)">
+            </div>
+          </div>
+        </div>
+
+        <strong class="department-report-count">
+          {{ getDepartmentCount(dept) }}
+        </strong>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Status Report -->
+  <div
+    class="analytics-card single-report"
+    *ngIf="selectedReport === 'status'">
+
+    <div class="card-heading">
+      <div>
+        <h2>Employee Status Report</h2>
+        <p>Current employee status breakdown</p>
+      </div>
+    </div>
+
+    <div class="status-report-grid">
+
+      <div class="status-report-box active-box">
+        <span>Active Employees</span>
+        <h2>{{ activeEmployees }}</h2>
+        <p>{{ getActivePercentage() }}% of total employees</p>
+      </div>
+
+      <div class="status-report-box inactive-box">
+        <span>Inactive Employees</span>
+        <h2>{{ inactiveEmployees }}</h2>
+        <p>{{ getInactivePercentage() }}% of total employees</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Employee Records / Joining Report -->
+  <div
+    class="analytics-card single-report"
+    *ngIf="selectedReport === 'joining'">
+
+    <div class="card-heading">
+      <div>
+        <h2>Employee Records</h2>
+        <p>Employee joining details and status</p>
+      </div>
+    </div>
+
+    <div class="filters">
+
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+        <input
+          type="text"
+          placeholder="Search employee..."
+          [(ngModel)]="searchText">
+      </div>
+
+      <select [(ngModel)]="departmentFilter">
+        <option value="All">All Departments</option>
+        <option *ngFor="let dept of departments" [value]="dept">
+          {{ dept }}
+        </option>
+      </select>
+
+      <select [(ngModel)]="statusFilter">
+        <option value="All">All Status</option>
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>EMPLOYEE</th>
+            <th>DEPARTMENT</th>
+            <th>DESIGNATION</th>
+            <th>JOINING DATE</th>
+            <th>STATUS</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let employee of filteredEmployees">
+            <td>
+              <div class="employee-name">
+                <strong>{{ employee.name }}</strong>
+                <small>EMP-{{ employee.id }}</small>
+              </div>
+            </td>
+
+            <td>{{ employee.department }}</td>
+            <td>{{ employee.designation }}</td>
+            <td>{{ employee.joiningDate | date:'dd MMM yyyy' }}</td>
+
+            <td>
+              <span
+                class="status-badge"
+                [ngClass]="employee.status === 'Active' ? 'active' : 'inactive'">
+                {{ employee.status }}
+              </span>
+            </td>
+          </tr>
+
+          <tr *ngIf="filteredEmployees.length === 0">
+            <td colspan="5" class="empty-message">
+              No employee records found.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+</div>

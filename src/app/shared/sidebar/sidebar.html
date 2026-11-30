@@ -1,0 +1,93 @@
+
+<div class="sidebar-wrapper">
+
+  <!-- Mobile Header -->
+  <div class="mobile-header">
+    <button
+      class="hamburger-btn"
+      type="button"
+      (click)="toggleSidebar()"
+      [attr.aria-expanded]="isMobileMenuOpen"
+      aria-label="Toggle navigation">
+      <i class="bi bi-list"></i>
+    </button>
+
+    <h3>EmployEase</h3>
+  </div>
+
+  <!-- Mobile Overlay -->
+  <div
+    class="sidebar-overlay"
+    [class.show]="isMobileMenuOpen"
+    (click)="closeSidebar()">
+  </div>
+
+  <aside class="sidebar" [class.open]="isMobileMenuOpen">
+
+    <!-- Brand -->
+    <div class="brand">
+      <div class="brand-icon">
+        <i class="bi bi-people-fill"></i>
+      </div>
+
+      <div class="brand-info">
+        <h3>EmployEase</h3>
+        <span>Management Portal</span>
+      </div>
+
+      <button
+        class="close-sidebar"
+        type="button"
+        (click)="closeSidebar()"
+        aria-label="Close navigation">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <!-- Navigation -->
+    <div class="menu-section">
+      <p class="menu-heading">MAIN MENU</p>
+
+      <nav class="menu-list">
+        <a
+          *ngFor="let item of menuItems"
+          [routerLink]="item.route"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: item.route === '/' }"
+          class="menu-item"
+          (click)="closeSidebar()">
+
+          <i class="bi" [ngClass]="item.icon"></i>
+          <span>{{ item.title }}</span>
+
+        </a>
+      </nav>
+    </div>
+
+    <!-- Bottom Section -->
+    <div class="sidebar-bottom">
+
+      <div class="help-card">
+        <i class="bi bi-headset"></i>
+        <h4>Need Help?</h4>
+        <p>Contact our support team.</p>
+
+        <button
+          type="button"
+          routerLink="/support"
+          (click)="closeSidebar()">
+          Get Support
+        </button>
+      </div>
+
+      <!-- Logout -->
+      <a href="#" class="logout-link">
+        <i class="bi bi-box-arrow-left"></i>
+        <span>Logout</span>
+      </a>
+
+    </div>
+
+  </aside>
+
+</div>

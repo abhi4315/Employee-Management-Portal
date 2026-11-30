@@ -1,0 +1,106 @@
+
+<div class="dashboard-container">
+
+  <!-- Dashboard Header -->
+  <div class="dashboard-header">
+    <div>
+      <h1>Dashboard</h1>
+      <p>Welcome back! Here's what's happening in your organization.</p>
+    </div>
+
+    <!-- <button class="add-employee-btn">
+      + Add Employee
+    </button> -->
+  </div>
+
+  <!-- Statistics Cards -->
+  <div class="stats-container">
+
+    <div class="stat-card">
+      <div class="stat-icon employees-icon">👥</div>
+      <div>
+        <p>Total Employees</p>
+        <h2>{{ totalEmployees }}</h2>
+        <span>Overall workforce</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon active-icon">✓</div>
+      <div>
+        <p>Active Employees</p>
+        <h2>{{ activeEmployees }}</h2>
+        <span>Currently working</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon department-icon">🏢</div>
+      <div>
+        <p>Departments</p>
+        <h2>{{ totalDepartments }}</h2>
+        <span>Across organization</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon leave-icon">📅</div>
+      <div>
+        <p>On Leave</p>
+        <h2>{{ employeesOnLeave }}</h2>
+        <span>Currently on leave</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Recent Employees -->
+  <div class="employees-section">
+
+    <div class="section-header">
+      <div>
+        <h2>Recent Employees</h2>
+        <p>Latest employee records</p>
+      </div>
+
+      <button class="view-all-btn">View All</button>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+
+        <thead>
+          <tr>
+            <th>Employee Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Designation</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (employee of recentEmployees; track employee.email) {
+            <tr>
+              <td class="employee-name">{{ employee.name }}</td>
+              <td>{{ employee.email }}</td>
+              <td>{{ employee.department }}</td>
+              <td>{{ employee.designation }}</td>
+              <td>
+                <span
+                  class="status"
+                  [class.active]="employee.status === 'Active'"
+                  [class.on-leave]="employee.status === 'On Leave'">
+                  {{ employee.status }}
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+
+      </table>
+    </div>
+
+  </div>
+
+</div>
